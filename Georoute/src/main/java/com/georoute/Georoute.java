@@ -1,6 +1,6 @@
 package com.georoute;
 
-import com.georoute.model.Coordenada;
+import com.georoute.model.CoordenadaRecord;
 import com.georoute.model.Lugar;
 import com.georoute.model.Ruta;
 
@@ -14,18 +14,19 @@ public class Georoute {
         System.out.printf("=== %s v%d ===%n", nombreApp, version);
         System.out.println();
 
+        Ruta ruta = new Ruta("Madrid-Sevilla");
 
-        Coordenada coordenada = new Coordenada(40.0201959, -3.6590717);
-        Lugar lugar = new Lugar("Aranjuez", coordenada);
+        // Usando la clase Coordenadas
+//        ruta.addRuta(new Lugar("Madrid", new Coordenada(40.41831, -3.70275)));
+//        ruta.addRuta(new Lugar("Sevilla", new Coordenada(37.38283, -5.97317)));
+//        System.out.println("Distancia de Madrid a Sevilla: " + ruta.calcularDistanciaTotal());
 
-        Ruta ruta = new Ruta("Ruta 1");
+        // Usando la clase CoordenadasRecord
+        ruta.addRuta(new Lugar("Madrid", new CoordenadaRecord(40.41831, -3.70275)));
+        ruta.addRuta(new Lugar("Sevilla", new CoordenadaRecord(37.38283, -5.97317)));
+        System.out.println("Distancia de Madrid a Sevilla: " + ruta.calcularDistanciaTotalRecord());
 
-        ruta.addRuta(new Lugar("Madrid", new Coordenada(45.454, 55.454)));
-
-        ruta.addRuta(new Lugar("Sevilla", new Coordenada(55.454, 65.454)));
-
-        System.out.println("Distancia de Madrid a Sevilla: " + ruta.calcularDistanciaTotal());
-        System.out.println(" Ruta: "+ ruta.toString());
+        System.out.println("Ruta: "+ ruta);
         System.out.println("Resumen: "+ruta.getResumen());
 
 

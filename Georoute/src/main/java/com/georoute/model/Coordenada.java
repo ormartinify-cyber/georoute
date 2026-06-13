@@ -5,7 +5,7 @@ public class Coordenada {
     private final double longitud;
     private final double latitud;
 
-    public Coordenada(double longitud, double latitud) {
+    public Coordenada(double latitud, double longitud) {
         if(longitud <=-180 || longitud >=180){
             throw new IllegalArgumentException("Longitud inválida");
         }
